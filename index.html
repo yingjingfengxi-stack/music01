@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>音楽ジャンル図鑑</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#f8fafc;color:#1e293b}
+header{text-align:center;padding:60px 20px;background:linear-gradient(135deg,#ffffff,#e0f2fe)}
+h1{font-size:3rem;margin:0 0 10px}
+p{color:#475569}
+h2{text-align:center;margin:40px 0 10px;font-size:2rem}
+.container{max-width:1200px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{border:none;border-radius:22px;padding:24px;color:white;font-size:1.05rem;font-weight:bold;cursor:pointer;transition:.25s;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.card:hover{transform:translateY(-6px)}
+.back{display:inline-block;background:#e2e8f0;padding:12px 20px;border-radius:999px;cursor:pointer;font-weight:bold;margin-bottom:20px}
+.page{display:none;max-width:1000px;margin:auto;padding:30px;text-align:center}
+.info{background:white;border-radius:20px;padding:20px;margin:20px auto;box-shadow:0 8px 20px rgba(0,0,0,.06);max-width:800px}
+.ytbtn{display:inline-block;background:#ff0000;color:white;text-decoration:none;padding:14px 24px;border-radius:999px;font-weight:bold}
+.c1{background:linear-gradient(135deg,#60a5fa,#2563eb)} .c2{background:linear-gradient(135deg,#f472b6,#db2777)} .c3{background:linear-gradient(135deg,#34d399,#059669)} .c4{background:linear-gradient(135deg,#fbbf24,#d97706)} .c5{background:linear-gradient(135deg,#a78bfa,#7c3aed)} .c6{background:linear-gradient(135deg,#fb7185,#e11d48)} .c7{background:linear-gradient(135deg,#22d3ee,#0891b2)} .c8{background:linear-gradient(135deg,#86efac,#16a34a)} .c9{background:linear-gradient(135deg,#f9a8d4,#ec4899)} .c10{background:linear-gradient(135deg,#c4b5fd,#8b5cf6)} .c11{background:linear-gradient(135deg,#fdba74,#ea580c)} .c12{background:linear-gradient(135deg,#fca5a5,#dc2626)}
+</style>
+</head>
+<body>
+<div id="home">
+<header>
+<h1>🎵 音楽ジャンル図鑑</h1>
+<p>ジャンルを選んで解説・代表曲・YouTubeをチェック</p>
+</header>
+<div class="container">
+<h2>クラシック音楽</h2>
+<div class="grid">
+<button class="card c1" onclick="showGenre('symphony')">🎼 交響曲</button>
+<button class="card c2" onclick="showGenre('concerto')">🎻 協奏曲</button>
+<button class="card c3" onclick="showGenre('opera')">🎭 オペラ</button>
+<button class="card c4" onclick="showGenre('sonata')">🎹 ソナタ</button>
+</div>
+<h2>現代音楽</h2>
+<div class="grid">
+<button class="card c1" onclick="showGenre('ballad')">💖 バラード</button>
+<button class="card c2" onclick="showGenre('edm')">🎛️ EDM</button>
+<button class="card c3" onclick="showGenre('rock')">🎸 ロック</button>
+<button class="card c4" onclick="showGenre('pop')">🌟 ポップス</button>
+<button class="card c5" onclick="showGenre('hiphop')">🎤 ヒップホップ</button>
+<button class="card c6" onclick="showGenre('jazz')">🎷 ジャズ</button>
+<button class="card c7" onclick="showGenre('electronic')">⚡ エレクトロニック</button>
+<button class="card c8" onclick="showGenre('rnb')">🎶 R&B</button>
+<button class="card c9" onclick="showGenre('reggae')">🌴 レゲエ</button>
+<button class="card c10" onclick="showGenre('house')">🏠 ハウス</button>
+<button class="card c11" onclick="showGenre('citypop')">🌃 シティポップ</button>
+<button class="card c12" onclick="showGenre('metal')">🔥 メタル</button>
+</div>
+</div>
+</div>
+
+<div id="detail" class="page">
+<div class="back" onclick="goHome()">← トップへ戻る</div>
+<h1 id="title"></h1>
+<div class="info" id="desc"></div>
+<img id="cover" style="width:260px;height:260px;object-fit:cover;border-radius:24px;box-shadow:0 10px 25px rgba(0,0,0,.15);margin:20px auto;display:block;" alt="ジャケット画像"><div class="info" id="song"></div>
+<a id="yt" class="ytbtn" target="_blank">▶ YouTubeで聴く</a>
+</div>
+
+<script>
+const genres={
+symphony:['🎼 交響曲','大規模なオーケストラで演奏される壮大なクラシック形式。','ベートーヴェン「交響曲第5番 運命」','https://www.youtube.com/results?search_query=Beethoven+Symphony+No+5'],
+concerto:['🎻 協奏曲','独奏楽器とオーケストラが掛け合う華やかな形式。','ヴィヴァルディ「四季」','https://www.youtube.com/results?search_query=Vivaldi+Four+Seasons'],
+opera:['🎭 オペラ','歌・演劇・オーケストラが融合した舞台芸術。','プッチーニ「トゥーランドット」','https://www.youtube.com/results?search_query=Turandot'],
+sonata:['🎹 ソナタ','少人数・独奏向けの繊細なクラシック形式。','ドビュッシー「アラベスク」','https://www.youtube.com/results?search_query=Debussy+Arabesque'],
+ballad:['💖 バラード','感情をじっくり表現するゆったりした楽曲。','Adele - Easy On Me','https://www.youtube.com/results?search_query=Adele+Easy+On+Me'],
+edm:['🎛️ EDM','高揚感のある電子ダンスミュージック。','The Chainsmokers - Something Just Like This','https://www.youtube.com/results?search_query=The+Chainsmokers+Something+Just+Like+This'],
+rock:['🎸 ロック','力強いギターサウンドが魅力のジャンル。','Linkin Park - Numb','https://www.youtube.com/results?search_query=Linkin+Park+Numb'],
+pop:['🌟 ポップス','親しみやすくキャッチーな大衆音楽。','Justin Bieber - What Do You Mean?','https://www.youtube.com/results?search_query=Justin+Bieber+What+Do+You+Mean'],
+hiphop:['🎤 ヒップホップ','ラップとビート中心のメッセージ性ある音楽。','Kendrick Lamar - Not Like Us','https://www.youtube.com/results?search_query=Kendrick+Lamar+Not+Like+Us'],
+jazz:['🎷 ジャズ','即興演奏が魅力の自由度の高い音楽。','Dave Brubeck - Take Five','https://www.youtube.com/results?search_query=Take+Five'],
+electronic:['⚡ エレクトロニック','電子音を中心とした近未来的サウンド。','The Weeknd - Timeless','https://www.youtube.com/results?search_query=The+Weeknd+Timeless'],
+rnb:['🎶 R&B','グルーヴ感とソウルフルな歌声が魅力。','SZA - Snooze','https://www.youtube.com/results?search_query=SZA+Snooze'],
+reggae:['🌴 レゲエ','ジャマイカ発祥のゆったり心地よいリズム。','Bob Marley - No Woman No Cry','https://www.youtube.com/results?search_query=Bob+Marley+No+Woman+No+Cry'],
+house:['🏠 ハウス','4つ打ちビートが特徴のクラブミュージック。','Daft Punk - Around the World','https://www.youtube.com/results?search_query=Daft+Punk+Around+the+World'],
+citypop:['🌃 シティポップ','都会的で洗練されたおしゃれなサウンド。','Jamiroquai - Virtual Insanity','https://www.youtube.com/results?search_query=Virtual+Insanity'],
+metal:['🔥 メタル','重厚で迫力のあるギターサウンド。','Bon Jovi - It’s My Life','https://www.youtube.com/results?search_query=Bon+Jovi+Its+My+Life']
+};
+async function showGenre(key){const g=genres[key];document.getElementById('home').style.display='none';document.getElementById('detail').style.display='block';document.getElementById('title').textContent=g[0];document.getElementById('desc').textContent=g[1];document.getElementById('song').textContent='代表曲: '+g[2];document.getElementById('yt').href=g[3];const cover=document.getElementById('cover');cover.src='';try{const res=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(g[2])+'&entity=song&limit=1');const data=await res.json();if(data.results&&data.results[0]){cover.src=data.results[0].artworkUrl100.replace('100x100','600x600');}else{cover.style.display='none';}}catch(e){cover.style.display='none';}}
+function goHome(){document.getElementById('detail').style.display='none';document.getElementById('home').style.display='block';const cover=document.getElementById('cover');cover.style.display='block';cover.src='';}
+</script>
+</body>
+</html>
